@@ -1,0 +1,192 @@
+{
+  "title": "Canopy Ink panel instructions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ink",
+    "sheets",
+    "library",
+    "lexicon",
+    "supplies",
+    "answers"
+  ],
+  "properties": {
+    "ink": {
+      "type": "object",
+      "required": [
+        "fill",
+        "stroke",
+        "text",
+        "family",
+        "size"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fill": {
+          "$ref": "#/$defs/color"
+        },
+        "stroke": {
+          "$ref": "#/$defs/color"
+        },
+        "text": {
+          "$ref": "#/$defs/color"
+        },
+        "family": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^{};<>\\\\\\r\\n]+$"
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "stroke_width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 128
+        },
+        "background": {
+          "$ref": "#/$defs/color"
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "rx": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "ry": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "title_size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "label_size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "note_size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        }
+      }
+    },
+    "sheets": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/drawing"
+      }
+    },
+    "library": {
+      "$ref": "#/$defs/links"
+    },
+    "supplies": {
+      "$ref": "#/$defs/links"
+    },
+    "lexicon": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "answers": {
+      "type": "object"
+    },
+    "labels": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "generated_svg": {
+      "$ref": "#/$defs/links"
+    },
+    "generated_image": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^.+\\.([pP][nN][gG]|[jJ][pP][eE]?[gG])$"
+      }
+    },
+    "required_counts": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "drawing": {
+      "type": "string",
+      "pattern": "^.+\\.[sS][vV][gG]$"
+    },
+    "links": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/drawing"
+      }
+    }
+  },
+  "examples": [
+    {
+      "ink": {
+        "fill": "#56a56c",
+        "stroke": "#263b32",
+        "text": "#19231d",
+        "family": "Arial",
+        "size": 14
+      },
+      "sheets": [
+        "rice.svg"
+      ],
+      "library": {},
+      "lexicon": {},
+      "supplies": {},
+      "answers": {}
+    }
+  ]
+}

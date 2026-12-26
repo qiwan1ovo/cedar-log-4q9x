@@ -1,0 +1,468 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scion Revision deck work order",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [],
+  "properties": {
+    "draft": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/path"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "deliver": {
+      "$ref": "#/$defs/path"
+    },
+    "edits": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 5000,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/words"
+          },
+          {
+            "$ref": "#/$defs/cell"
+          },
+          {
+            "$ref": "#/$defs/point"
+          }
+        ]
+      }
+    },
+    "remove": {
+      "$ref": "#/$defs/positions"
+    },
+    "order": {
+      "$ref": "#/$defs/positions"
+    },
+    "add": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 150,
+      "items": {
+        "$ref": "#/$defs/newPage"
+      }
+    },
+    "responses": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^:\\\\]+\\.[Pp][Pp][Tt][Xx]$"
+    },
+    "positions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 5000,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true
+    },
+    "literal": {
+      "type": "string",
+      "maxLength": 16000,
+      "pattern": "^[^\\u0000-\\u001f]*$"
+    },
+    "measurement": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/decimal"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "cellValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/literal"
+        },
+        {
+          "type": "number"
+        }
+      ]
+    },
+    "decimal": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[+−-]?(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:[eE][+-]?[0-9]{1,3})?$"
+    },
+    "words": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "op",
+        "slide",
+        "shape",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "op": {
+          "const": "words"
+        },
+        "slide": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shape": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "before": {
+          "$ref": "#/$defs/literal",
+          "minLength": 1
+        },
+        "after": {
+          "$ref": "#/$defs/cellValue"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "op",
+        "slide",
+        "shape",
+        "row",
+        "column",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "op": {
+          "const": "cell"
+        },
+        "slide": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shape": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "before": {
+          "$ref": "#/$defs/cellValue"
+        },
+        "after": {
+          "$ref": "#/$defs/cellValue"
+        }
+      }
+    },
+    "cellRef": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "slide",
+        "shape",
+        "row",
+        "column"
+      ],
+      "properties": {
+        "slide": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shape": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "row": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "op",
+        "slide",
+        "shape",
+        "series",
+        "point",
+        "before",
+        "after"
+      ],
+      "properties": {
+        "op": {
+          "const": "point"
+        },
+        "slide": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shape": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "series": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "point": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "before": {
+          "$ref": "#/$defs/measurement"
+        },
+        "after": {
+          "$ref": "#/$defs/measurement"
+        },
+        "mirror": {
+          "$ref": "#/$defs/cellRef"
+        }
+      }
+    },
+    "newPage": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "at": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "notes": {
+          "$ref": "#/$defs/literal",
+          "minLength": 1
+        },
+        "title": {
+          "$ref": "#/$defs/literal",
+          "minLength": 1,
+          "maxLength": 110
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/literal",
+            "minLength": 1,
+            "maxLength": 155
+          }
+        },
+        "credit": {
+          "$ref": "#/$defs/literal",
+          "minLength": 1,
+          "maxLength": 155
+        },
+        "table": {
+          "$ref": "#/$defs/table"
+        },
+        "chart": {
+          "$ref": "#/$defs/chart"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "lines"
+          ],
+          "properties": {
+            "lines": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "table"
+          ]
+        },
+        {
+          "required": [
+            "chart"
+          ]
+        }
+      ]
+    },
+    "table": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "headers",
+        "rows"
+      ],
+      "properties": {
+        "headers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/literal",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 7,
+            "items": {
+              "$ref": "#/$defs/cellValue"
+            }
+          }
+        }
+      }
+    },
+    "series": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "name",
+        "values"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/literal",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        }
+      }
+    },
+    "chart": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "categories"
+      ],
+      "properties": {
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/literal",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/series"
+          }
+        },
+        "name": {
+          "$ref": "#/$defs/literal",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        },
+        "type": {
+          "enum": [
+            "column",
+            "line",
+            "bar"
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "series"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "name"
+                ]
+              },
+              {
+                "required": [
+                  "values"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "name",
+            "values"
+          ],
+          "not": {
+            "required": [
+              "series"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "draft": "rice.pptx",
+      "deliver": "revised.pptx",
+      "edits": [
+        {
+          "op": "words",
+          "slide": 1,
+          "shape": 2,
+          "before": "Leaf SPDA",
+          "after": "Leaf SPAD",
+          "count": 1
+        }
+      ],
+      "remove": [],
+      "order": [],
+      "responses": {}
+    }
+  ]
+}

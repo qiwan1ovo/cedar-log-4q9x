@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plotgrain figure instructions",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plots",
+    "responses"
+  ],
+  "properties": {
+    "plots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/plot"
+      }
+    },
+    "responses": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "word": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "optional": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/word"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "plot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "feed",
+        "stem",
+        "mode",
+        "horizontal",
+        "vertical",
+        "split",
+        "whiskers",
+        "origin",
+        "palette",
+        "N",
+        "dpi",
+        "xlabel",
+        "ylabel",
+        "headline"
+      ],
+      "properties": {
+        "feed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "relation"
+          ],
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/word"
+            },
+            "relation": {
+              "$ref": "#/$defs/optional"
+            }
+          }
+        },
+        "stem": {
+          "$ref": "#/$defs/word"
+        },
+        "mode": {
+          "enum": [
+            "strip",
+            "bar",
+            "count",
+            "scatter",
+            "trend",
+            "ecdf"
+          ]
+        },
+        "horizontal": {
+          "$ref": "#/$defs/word"
+        },
+        "vertical": {
+          "$ref": "#/$defs/optional"
+        },
+        "split": {
+          "$ref": "#/$defs/optional"
+        },
+        "whiskers": {
+          "enum": [
+            "none",
+            "SD",
+            "SE",
+            "CI95"
+          ]
+        },
+        "origin": {
+          "const": 0
+        },
+        "palette": {
+          "const": "Okabe-Ito"
+        },
+        "N": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dpi": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 1200
+        },
+        "xlabel": {
+          "$ref": "#/$defs/word"
+        },
+        "ylabel": {
+          "$ref": "#/$defs/word"
+        },
+        "headline": {
+          "$ref": "#/$defs/word"
+        },
+        "names": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "svg": {
+              "$ref": "#/$defs/word"
+            },
+            "png": {
+              "$ref": "#/$defs/word"
+            },
+            "caption": {
+              "$ref": "#/$defs/word"
+            },
+            "points": {
+              "$ref": "#/$defs/word"
+            },
+            "pdf": {
+              "$ref": "#/$defs/word"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "ecdf",
+                  "count"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vertical": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "vertical": {
+                "$ref": "#/$defs/word"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "strip",
+                  "bar",
+                  "count"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "split": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "strip",
+                  "count",
+                  "scatter",
+                  "ecdf"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "whiskers": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "plots": [
+        {
+          "feed": {
+            "file": "rice.csv",
+            "relation": null
+          },
+          "stem": "crop",
+          "mode": "strip",
+          "horizontal": "cultivar_code",
+          "vertical": "SPAD",
+          "split": null,
+          "whiskers": "none",
+          "origin": 0,
+          "palette": "Okabe-Ito",
+          "N": 6,
+          "dpi": 320,
+          "xlabel": "Cultivar",
+          "ylabel": "Leaf chlorophyll (SPAD)",
+          "headline": "Rice at tillering"
+        }
+      ],
+      "responses": {}
+    }
+  ]
+}

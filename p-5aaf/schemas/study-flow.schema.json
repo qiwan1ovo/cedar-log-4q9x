@@ -1,0 +1,380 @@
+{
+  "title": "Field observations, paired records and treatment comparisons",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "observations",
+    "roster",
+    "identity",
+    "arm",
+    "reading",
+    "unit",
+    "quality",
+    "pass_values",
+    "fence",
+    "narrative",
+    "responses"
+  ],
+  "properties": {
+    "observations": {
+      "$ref": "#/$defs/origin"
+    },
+    "roster": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/origin"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "identity": {
+      "$ref": "#/$defs/word"
+    },
+    "arm": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/word"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reading": {
+      "$ref": "#/$defs/word"
+    },
+    "unit": {
+      "$ref": "#/$defs/word"
+    },
+    "quality": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/word"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pass_values": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/word"
+      }
+    },
+    "fence": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "narrative": {
+      "type": "string",
+      "maxLength": 30000
+    },
+    "responses": {
+      "type": "object"
+    },
+    "outputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "analyzed": {
+          "$ref": "#/$defs/word"
+        },
+        "exclusions": {
+          "$ref": "#/$defs/word"
+        },
+        "reconciliation": {
+          "$ref": "#/$defs/word"
+        },
+        "contrasts": {
+          "$ref": "#/$defs/word"
+        },
+        "values": {
+          "$ref": "#/$defs/word"
+        },
+        "svg": {
+          "$ref": "#/$defs/word"
+        },
+        "png": {
+          "$ref": "#/$defs/word"
+        },
+        "findings": {
+          "$ref": "#/$defs/word"
+        },
+        "members": {
+          "$ref": "#/$defs/word"
+        },
+        "exclusion_details": {
+          "$ref": "#/$defs/word"
+        },
+        "reproduce": {
+          "$ref": "#/$defs/word"
+        },
+        "spec": {
+          "$ref": "#/$defs/word"
+        },
+        "diagnostics_svg": {
+          "$ref": "#/$defs/word"
+        },
+        "diagnostics_png": {
+          "$ref": "#/$defs/word"
+        }
+      }
+    },
+    "method": {
+      "enum": [
+        "welch_t",
+        "student_t",
+        "mann_whitney",
+        "anova",
+        "welch_anova",
+        "kruskal",
+        "paired_t",
+        "wilcoxon",
+        "ols",
+        "fisher",
+        "chi_square"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,47}$"
+    },
+    "before": {
+      "$ref": "#/$defs/word"
+    },
+    "after": {
+      "$ref": "#/$defs/word"
+    },
+    "time": {
+      "$ref": "#/$defs/word"
+    },
+    "after_source": {
+      "$ref": "#/$defs/origin"
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": [
+          "string",
+          "number"
+        ]
+      }
+    },
+    "event": {
+      "type": [
+        "string",
+        "number"
+      ]
+    },
+    "non_event": {
+      "type": [
+        "string",
+        "number"
+      ]
+    },
+    "predictors": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/word"
+      }
+    },
+    "sql": {
+      "$ref": "#/$defs/word"
+    },
+    "derive": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/word"
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "column",
+              "expression"
+            ],
+            "properties": {
+              "column": {
+                "$ref": "#/$defs/word"
+              },
+              "expression": {
+                "$ref": "#/$defs/word"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "method"
+        ],
+        "properties": {
+          "method": {
+            "enum": [
+              "welch_t",
+              "student_t",
+              "mann_whitney",
+              "anova",
+              "welch_anova",
+              "kruskal",
+              "paired_t",
+              "wilcoxon",
+              "ols",
+              "fisher",
+              "chi_square"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "before": {
+            "$ref": "#/$defs/word"
+          },
+          "after": {
+            "$ref": "#/$defs/word"
+          },
+          "time": {
+            "$ref": "#/$defs/word"
+          },
+          "after_source": {
+            "$ref": "#/$defs/origin"
+          },
+          "levels": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "event": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "non_event": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "predictors": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/word"
+            }
+          },
+          "arm": {
+            "$ref": "#/$defs/word"
+          },
+          "reading": {
+            "$ref": "#/$defs/word"
+          }
+        }
+      }
+    },
+    "plot_test": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,47}$"
+    },
+    "allowed_files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/word"
+      },
+      "uniqueItems": true
+    },
+    "cardinality": {
+      "enum": [
+        "1:1",
+        "1:m",
+        "m:1"
+      ]
+    },
+    "join_key": {
+      "$ref": "#/$defs/word"
+    }
+  },
+  "$defs": {
+    "word": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file"
+      ],
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/word"
+        },
+        "table": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/word"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sql": {
+          "$ref": "#/$defs/word"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "observations": {
+        "file": "trial.csv",
+        "table": null
+      },
+      "roster": null,
+      "identity": "plot_id",
+      "arm": "cultivar_code",
+      "reading": "SPAD",
+      "unit": "SPAD",
+      "quality": "qc",
+      "pass_values": [
+        "pass"
+      ],
+      "fence": 1.5,
+      "narrative": "Accepted plots = {{primary_n}}.",
+      "responses": {}
+    }
+  ]
+}

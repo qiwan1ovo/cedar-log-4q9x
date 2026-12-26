@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trellis Layout migration settings",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [],
+  "properties": {
+    "draft": {"$ref":"#/$defs/deck"},
+    "template": {"type":"string","pattern":"^[^:\\\\]+\\.[pP](?:[pP][tT]|[oO][tT])[xX]$"},
+    "deliver": {"$ref":"#/$defs/deck"},
+    "layouts": {
+      "type":"array","minItems":0,
+      "items":{"type":"integer","minimum":1}
+    },
+    "body_pt":{"type":"integer","minimum":10,"maximum":44},
+    "title_pt":{"type":"integer","minimum":14,"maximum":66},
+    "min_pt":{"type":"integer","minimum":10,"maximum":28},
+    "step_pt":{"type":"integer","minimum":1,"maximum":4},
+    "objects":{
+      "type":"array",
+      "items":{
+        "type":"object", "additionalProperties": true,
+        "required":["slide","type","file","columns"],
+        "properties":{
+          "slide":{"type":"integer","minimum":1},
+          "type":{"enum":["table","chart"]},
+          "file":{"type":"string","pattern":"^[^:\\\\]+\\.[cCtT][sS][vV]$"},
+          "columns":{"type":"array","minItems":2,"maxItems":26,"uniqueItems":true,
+                     "items":{"type":"string","minLength":1}},
+          "chart_type":{"enum":["column","bar","line"]}
+        }
+      }
+    },
+    "responses":{"type":"object"}
+  },
+  "$defs": {
+    "deck":{"type":"string","pattern":"^[^:\\\\]+\\.[pP][pP][tT][xX]$"}
+  },
+  "examples": [
+    {
+      "draft":"rice.pptx", "template":"faculty.pptx", "deliver":"adapted.pptx",
+      "layouts":[1,2], "body_pt":18, "title_pt":28, "min_pt":14, "step_pt":2,
+      "responses":{}
+    }
+  ]
+}

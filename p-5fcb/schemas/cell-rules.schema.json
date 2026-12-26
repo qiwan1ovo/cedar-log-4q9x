@@ -1,0 +1,204 @@
+{
+  "title": "Furrow Cells work order",
+  "type": "object",
+  "required": [
+    "dataset"
+  ],
+  "properties": {
+    "dataset": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "relation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "default": null
+    },
+    "mode": {
+      "enum": [
+        "records",
+        "aggregate"
+      ],
+      "default": "records"
+    },
+    "encoding": {
+      "enum": [
+        null,
+        "utf-8",
+        "utf-8-sig",
+        "utf-16",
+        "utf-32",
+        "gb18030",
+        "cp1252",
+        "latin-1"
+      ]
+    },
+    "separator": {
+      "enum": [
+        null,
+        ",",
+        "\t",
+        ";",
+        "|"
+      ]
+    },
+    "key": {
+      "$ref": "#/$defs/names",
+      "default": []
+    },
+    "batches": {
+      "$ref": "#/$defs/names",
+      "default": []
+    },
+    "measures": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/measurement"
+      },
+      "default": {}
+    },
+    "responses": {
+      "type": "object",
+      "default": {}
+    },
+    "table_name": {
+      "type": "string",
+      "pattern": "^.+\\.csv$"
+    },
+    "lineage_name": {
+      "type": "string",
+      "pattern": "^.+\\.csv$"
+    },
+    "deduplication": {
+      "enum": [
+        "equal",
+        "most_complete",
+        "authoritative",
+        "keep_conflicts"
+      ]
+    },
+    "authority_field": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authority_order": {
+      "$ref": "#/$defs/names"
+    },
+    "date_columns": {
+      "$ref": "#/$defs/names"
+    }
+  },
+  "$defs": {
+    "names": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[Ee][+-]?[0-9]+)?$"
+    },
+    "measurement": {
+      "type": "object",
+      "dependentRequired": {
+        "from_unit": [
+          "to_unit"
+        ],
+        "to_unit": [
+          "from_unit"
+        ]
+      },
+      "properties": {
+        "from_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "molar_mass": {
+          "$ref": "#/$defs/decimal"
+        },
+        "spread": {
+          "type": "string",
+          "minLength": 1
+        },
+        "places": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "decimal_mark": {
+          "enum": [
+            ".",
+            ","
+          ]
+        },
+        "minimum": {
+          "$ref": "#/$defs/decimal"
+        },
+        "maximum": {
+          "$ref": "#/$defs/decimal"
+        },
+        "sentinels": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "minLength": 1
+          }
+        },
+        "lod": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[Ee][+-]?[0-9]+)?$"
+        },
+        "uloq": {
+          "type": [
+            "string",
+            "number"
+          ],
+          "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[Ee][+-]?[0-9]+)?$"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "dataset": "wheat.tsv",
+      "relation": null,
+      "mode": "records",
+      "key": [
+        "plot_id"
+      ],
+      "batches": [
+        "batch"
+      ],
+      "measures": {
+        "soil": {
+          "from_unit": "mg/kg",
+          "to_unit": "g/kg"
+        }
+      },
+      "responses": {}
+    }
+  ]
+}

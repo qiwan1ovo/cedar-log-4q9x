@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Panicle Talk presentation plan",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["pages"],
+  "properties": {
+    "deck": {"type":"string","pattern":"^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^:\\\\]+\\.[pP][pP][tT][xX]$"},
+    "template": {"oneOf":[{"$ref":"#/$defs/path"},{"type":"null"}]},
+    "layout": {"type":"integer","minimum":1},
+    "duration": {"type":"integer","minimum":10,"maximum":36000},
+    "language": {"enum":["en","zh"]},
+    "pages": {"type":"array","minItems":0,"maxItems":150,"items":{"$ref":"#/$defs/page"}},
+    "responses": {"type":"object"}
+  },
+  "$defs": {
+    "path": {"type":"string","pattern":"^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^:\\\\]+\\.[pP][pP][tT][xX]$"},
+    "cite": {"type":"string","pattern":"^e[1-9][0-9]*$"},
+    "line": {"type":"string","minLength":1,"maxLength":116,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"},
+    "amount": {"type":"string","pattern":"^[+−-]?(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:[eE][+−-]?[0-9]+)?$"},
+    "notes": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [],
+      "properties": {
+        "explain": {"type":"string","minLength":1,"maxLength":750,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"},
+        "guide": {"type":"string","minLength":1,"maxLength":440,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"},
+        "transition": {"type":"string","minLength":1,"maxLength":350,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"}
+      }
+    },
+    "prior": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["source","credit"],
+      "properties": {
+        "source": {"$ref":"#/$defs/cite"},
+        "credit": {"type":"string","minLength":1,"maxLength":60,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"}
+      }
+    },
+    "column": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["heading","lines"],
+      "properties": {
+        "heading": {"type":"string","minLength":1,"maxLength":42,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"},
+        "lines": {"type":"array","minItems":1,"maxItems":3,"items":{"$ref":"#/$defs/line"}}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["label","value","unit","source"],
+      "properties": {
+        "label": {"type":"string","minLength":1,"maxLength":30,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"},
+        "value": {"$ref":"#/$defs/amount"},
+        "unit": {"type":"string","minLength":1,"maxLength":24,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"},
+        "source": {"$ref":"#/$defs/cite"}
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["label","value","source"],
+      "properties": {
+        "label": {"type":"string","minLength":1,"maxLength":28,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"},
+        "value": {"$ref":"#/$defs/amount"},
+        "source": {"$ref":"#/$defs/cite"}
+      }
+    },
+    "plot": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["type","unit","points"],
+      "properties": {
+        "type": {"enum":["bar","column"]},
+        "unit": {"type":"string","minLength":1,"maxLength":24,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"},
+        "points": {"type":"array","minItems":2,"maxItems":8,"items":{"$ref":"#/$defs/point"}}
+      }
+    },
+    "table": {
+      "type": "object", "additionalProperties": true, "required": ["headers","rows"],
+      "properties": {
+        "headers": {"type":"array","minItems":2,"maxItems":6,"uniqueItems":true,"items":{"$ref":"#/$defs/line"}},
+        "columns": {"type":"array","minItems":2,"maxItems":6,"uniqueItems":true,"items":{"$ref":"#/$defs/line"}},
+        "rows": {"type":"array","minItems":1,"maxItems":8,"items":{
+          "type":"array","minItems":2,"maxItems":6,
+          "items":{"oneOf":[{"$ref":"#/$defs/line"},{"type":"number"}]}}},
+        "source": {"$ref":"#/$defs/cite"},
+        "sources": {"type":"array","minItems":1,"maxItems":8,"items":{"$ref":"#/$defs/cite"}}
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id","caption","type"],
+      "properties": {
+        "id": {"type":"string","pattern":"^f[1-9][0-9]*$"},
+        "caption": {"type":"string","minLength":1,"maxLength":130,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"},
+        "type": {"enum":["empirical","schematic"]}
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["kind","title","seconds","sources"],
+      "properties": {
+        "kind": {"enum":["cover","claim","columns","metrics","chart","table","figure","schematic"]},
+        "title": {"type":"string","minLength":1,"maxLength":100,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"},
+        "seconds": {"type":"integer","minimum":5,"maximum":900},
+        "sources": {"type":"array","minItems":1,"maxItems":16,"items":{"$ref":"#/$defs/cite"},"uniqueItems":true},
+        "notes": {"$ref":"#/$defs/notes"},
+        "prior": {"type":"array","minItems":0,"maxItems":4,"items":{"$ref":"#/$defs/prior"}},
+        "bullets": {"type":"array","minItems":0,"maxItems":4,"items":{"$ref":"#/$defs/line"}},
+        "columns": {"type":"array","minItems":2,"maxItems":2,"items":{"$ref":"#/$defs/column"}},
+        "metrics": {"type":"array","minItems":2,"maxItems":4,"items":{"$ref":"#/$defs/metric"}},
+        "chart": {"$ref":"#/$defs/plot"},
+        "table": {"$ref":"#/$defs/table"},
+        "figure": {"$ref":"#/$defs/image"},
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {"type":"string","minLength":1,"maxLength":44,"pattern":"^(?=.*\\S)[^\\r\\n\\t\\u0000-\\u001f]+$"}
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {"const":"cover"},
+            "columns": false,
+            "metrics": false,
+            "chart": false,
+            "table": false,
+            "figure": false,
+            "steps": false,
+            "bullets": {"minItems":1,"maxItems":2}
+          },
+          "required": ["bullets"]
+        },
+        {
+          "properties": {"kind":{"const":"claim"},"bullets":{"minItems":1},"columns":false,"metrics":false,"chart":false,"table":false,"figure":false,"steps":false},
+          "required": ["bullets"]
+        },
+        {
+          "properties": {"kind":{"const":"columns"},"bullets":false,"metrics":false,"chart":false,"table":false,"figure":false,"steps":false},
+          "required": ["columns"]
+        },
+        {
+          "properties": {
+            "kind": {"const":"metrics"},
+            "columns": false,
+            "chart": false,
+            "table": false,
+            "figure": false,
+            "steps": false,
+            "bullets": {"maxItems":1}
+          },
+          "required": ["metrics"]
+        },
+        {
+          "properties": {
+            "kind": {"const":"chart"},
+            "table": false,
+            "columns": false,
+            "metrics": false,
+            "figure": false,
+            "steps": false,
+            "bullets": {"maxItems":1}
+          },
+          "required": ["chart"]
+        },
+        {
+          "properties": {
+            "kind": {"const":"table"}, "columns": false, "metrics": false, "chart": false,
+            "figure": false, "steps": false, "bullets": {"maxItems":1}
+          },
+          "required": ["table"]
+        },
+        {
+          "properties": {
+            "kind": {"const":"figure"},
+            "columns": false,
+            "metrics": false,
+            "chart": false,
+            "table": false,
+            "steps": false,
+            "bullets": {"maxItems":1}
+          },
+          "required": ["figure"]
+        },
+        {
+          "properties": {
+            "kind": {"const":"schematic"},
+            "columns": false,
+            "metrics": false,
+            "chart": false,
+            "table": false,
+            "figure": false,
+            "bullets": {"maxItems":1}
+          },
+          "required": ["steps"]
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "deck": "talk.pptx",
+      "template": null,
+      "duration": 90,
+      "pages": [
+        {
+          "kind": "cover",
+          "title": "Water stress in rice",
+          "seconds": 20,
+          "sources": ["e1"],
+          "bullets": ["A field comparison at flowering"],
+          "notes": {
+            "explain": "Introduce the rice trial.",
+            "guide": "Locate flowering in the season.",
+            "transition": "Compare the treatments."
+          }
+        },
+        {
+          "kind": "claim",
+          "title": "Water stress reduced grain yield",
+          "seconds": 70,
+          "sources": ["e2"],
+          "bullets": ["Grain yield fell by 0.72 t/ha."],
+          "notes": {
+            "explain": "Describe the observed yield loss.",
+            "guide": "Read the change in tonnes per hectare.",
+            "transition": "Discuss the limits of this trial."
+          }
+        }
+      ],
+      "responses": {}
+    }
+  ]
+}

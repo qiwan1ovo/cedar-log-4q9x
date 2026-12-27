@@ -1,0 +1,1212 @@
+{
+  "title": "Field observations, paired records and treatment comparisons",
+  "type": "object",
+  "required": [
+    "observations",
+    "identity"
+  ],
+  "properties": {
+    "observations": {
+      "$ref": "#/$defs/origin"
+    },
+    "roster": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/origin"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "identity": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/word"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "arm": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/word"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reading": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/word"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unit": {
+      "$ref": "#/$defs/word"
+    },
+    "quality": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/word"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pass_values": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/word"
+      },
+      "default": [
+        "pass",
+        "ok",
+        "true",
+        "1"
+      ]
+    },
+    "fence": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "default": 1.5
+    },
+    "narrative": {
+      "type": "string",
+      "maxLength": 30000,
+      "default": ""
+    },
+    "responses": {
+      "type": "object",
+      "default": {}
+    },
+    "outputs": {
+      "type": "object",
+      "properties": {
+        "analyzed": {
+          "$ref": "#/$defs/word"
+        },
+        "exclusions": {
+          "$ref": "#/$defs/word"
+        },
+        "reconciliation": {
+          "$ref": "#/$defs/word"
+        },
+        "contrasts": {
+          "$ref": "#/$defs/word"
+        },
+        "values": {
+          "$ref": "#/$defs/word"
+        },
+        "svg": {
+          "$ref": "#/$defs/word"
+        },
+        "png": {
+          "$ref": "#/$defs/word"
+        },
+        "findings": {
+          "$ref": "#/$defs/word"
+        },
+        "members": {
+          "$ref": "#/$defs/word"
+        },
+        "exclusion_details": {
+          "$ref": "#/$defs/word"
+        },
+        "reproduce": {
+          "$ref": "#/$defs/word"
+        },
+        "spec": {
+          "$ref": "#/$defs/word"
+        },
+        "diagnostics_svg": {
+          "$ref": "#/$defs/word"
+        },
+        "diagnostics_png": {
+          "$ref": "#/$defs/word"
+        }
+      },
+      "default": {}
+    },
+    "method": {
+      "$ref": "#/$defs/method"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,47}$"
+    },
+    "before": {
+      "$ref": "#/$defs/word"
+    },
+    "after": {
+      "$ref": "#/$defs/word"
+    },
+    "time": {
+      "$ref": "#/$defs/word"
+    },
+    "after_source": {
+      "$ref": "#/$defs/origin"
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": [
+          "string",
+          "number"
+        ]
+      }
+    },
+    "event": {
+      "type": [
+        "string",
+        "number"
+      ]
+    },
+    "non_event": {
+      "type": [
+        "string",
+        "number"
+      ]
+    },
+    "predictors": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/word"
+      }
+    },
+    "sql": {
+      "$ref": "#/$defs/word"
+    },
+    "derive": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/word"
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "column",
+              "expression"
+            ],
+            "properties": {
+              "column": {
+                "$ref": "#/$defs/word"
+              },
+              "expression": {
+                "$ref": "#/$defs/word"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "tests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "method"
+        ],
+        "properties": {
+          "method": {
+            "$ref": "#/$defs/method"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "before": {
+            "$ref": "#/$defs/word"
+          },
+          "after": {
+            "$ref": "#/$defs/word"
+          },
+          "time": {
+            "$ref": "#/$defs/word"
+          },
+          "after_source": {
+            "$ref": "#/$defs/origin"
+          },
+          "levels": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          },
+          "event": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "non_event": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "predictors": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/word"
+            }
+          },
+          "arm": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/word"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reading": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/word"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "x": {
+            "$ref": "#/$defs/word"
+          },
+          "y": {
+            "$ref": "#/$defs/word"
+          },
+          "where": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/condition"
+              },
+              {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/condition"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "plot_test": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,47}$"
+    },
+    "allowed_files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/word"
+      },
+      "uniqueItems": true
+    },
+    "cardinality": {
+      "enum": [
+        "1:1",
+        "1:m",
+        "m:1"
+      ]
+    },
+    "join_key": {
+      "$ref": "#/$defs/word"
+    },
+    "x": {
+      "$ref": "#/$defs/word"
+    },
+    "y": {
+      "$ref": "#/$defs/word"
+    },
+    "where": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/condition"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      ]
+    },
+    "cleaning_steps": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cleaning"
+      }
+    },
+    "reconcile_checks": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/check"
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "query"
+                ]
+              },
+              {
+                "required": [
+                  "sql"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "sql_checks": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/check"
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "query"
+                ]
+              },
+              {
+                "required": [
+                  "sql"
+                ]
+              },
+              {
+                "required": [
+                  "source"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "mirrors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "mirror_checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    }
+  },
+  "$defs": {
+    "word": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "file"
+      ],
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/word"
+        },
+        "table": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/word"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sql": {
+          "$ref": "#/$defs/word"
+        }
+      }
+    },
+    "method": {
+      "enum": [
+        "welch_t",
+        "student_t",
+        "mann_whitney",
+        "anova",
+        "welch_anova",
+        "kruskal",
+        "paired_t",
+        "wilcoxon",
+        "ols",
+        "fisher",
+        "chi_square",
+        "describe",
+        "pearson",
+        "spearman",
+        "exploratory"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "column": {
+          "$ref": "#/$defs/word"
+        },
+        "op": {
+          "enum": [
+            "==",
+            "!=",
+            ">",
+            ">=",
+            "<",
+            "<=",
+            "in",
+            "not_in",
+            "not_missing"
+          ]
+        }
+      }
+    },
+    "cleaning": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "action"
+          ],
+          "properties": {
+            "action": {
+              "enum": [
+                "filter",
+                "deduplicate",
+                "impute",
+                "winsorize",
+                "bin"
+              ]
+            }
+          }
+        },
+        {
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "filter",
+                "deduplicate",
+                "impute",
+                "winsorize",
+                "bin"
+              ]
+            }
+          }
+        },
+        {
+          "required": [
+            "step"
+          ],
+          "properties": {
+            "step": {
+              "enum": [
+                "filter",
+                "deduplicate",
+                "impute",
+                "winsorize",
+                "bin"
+              ]
+            }
+          }
+        },
+        {
+          "required": [
+            "method"
+          ],
+          "properties": {
+            "method": {
+              "enum": [
+                "filter",
+                "deduplicate",
+                "impute",
+                "winsorize",
+                "bin"
+              ]
+            }
+          }
+        },
+        {
+          "required": [
+            "op"
+          ],
+          "properties": {
+            "op": {
+              "enum": [
+                "filter",
+                "deduplicate",
+                "impute",
+                "winsorize",
+                "bin"
+              ]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "column": {
+          "$ref": "#/$defs/word"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/word"
+          }
+        },
+        "subset": {
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/word"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "keep": {
+          "enum": [
+            "first",
+            "last",
+            "drop_all"
+          ]
+        },
+        "thresholds": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "number"
+          }
+        },
+        "quantiles": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "labels": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "output": {
+          "$ref": "#/$defs/word"
+        },
+        "new_column": {
+          "$ref": "#/$defs/word"
+        },
+        "target": {
+          "$ref": "#/$defs/word"
+        },
+        "as": {
+          "$ref": "#/$defs/word"
+        },
+        "where": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/condition"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          ]
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/condition"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "const": "filter"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "filter"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "step"
+                ],
+                "properties": {
+                  "step": {
+                    "const": "filter"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "method"
+                ],
+                "properties": {
+                  "method": {
+                    "const": "filter"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "op"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "filter"
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "column"
+                ]
+              },
+              {
+                "required": [
+                  "condition"
+                ]
+              },
+              {
+                "required": [
+                  "where"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "const": "impute"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "impute"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "step"
+                ],
+                "properties": {
+                  "step": {
+                    "const": "impute"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "method"
+                ],
+                "properties": {
+                  "method": {
+                    "const": "impute"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "op"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "impute"
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "columns"
+                ]
+              },
+              {
+                "required": [
+                  "column"
+                ]
+              }
+            ],
+            "properties": {
+              "strategy": {
+                "enum": [
+                  "median",
+                  "mean",
+                  "constant"
+                ]
+              }
+            },
+            "if": {
+              "required": [
+                "strategy"
+              ],
+              "properties": {
+                "strategy": {
+                  "const": "constant"
+                }
+              }
+            },
+            "then": {
+              "anyOf": [
+                {
+                  "required": [
+                    "value"
+                  ]
+                },
+                {
+                  "required": [
+                    "constant"
+                  ]
+                },
+                {
+                  "required": [
+                    "fill_value"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "const": "winsorize"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "winsorize"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "step"
+                ],
+                "properties": {
+                  "step": {
+                    "const": "winsorize"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "method"
+                ],
+                "properties": {
+                  "method": {
+                    "const": "winsorize"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "op"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "winsorize"
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "columns"
+                ]
+              },
+              {
+                "required": [
+                  "column"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "const": "bin"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "bin"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "step"
+                ],
+                "properties": {
+                  "step": {
+                    "const": "bin"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "method"
+                ],
+                "properties": {
+                  "method": {
+                    "const": "bin"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "op"
+                ],
+                "properties": {
+                  "op": {
+                    "const": "bin"
+                  }
+                }
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "column"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "thresholds"
+                ]
+              },
+              {
+                "required": [
+                  "cuts"
+                ]
+              },
+              {
+                "required": [
+                  "bins"
+                ]
+              },
+              {
+                "required": [
+                  "breaks"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/word"
+        },
+        "file": {
+          "$ref": "#/$defs/word"
+        },
+        "sql": {
+          "$ref": "#/$defs/word"
+        },
+        "query": {
+          "$ref": "#/$defs/word"
+        },
+        "group_column": {
+          "$ref": "#/$defs/word"
+        },
+        "metrics": {
+          "type": [
+            "array",
+            "object"
+          ]
+        },
+        "required": {
+          "type": "boolean",
+          "default": true
+        },
+        "rel_tol": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1e-09
+        },
+        "abs_tol": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1e-12
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/word"
+            },
+            {
+              "$ref": "#/$defs/origin"
+            }
+          ]
+        },
+        "metric": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/word"
+            },
+            {
+              "type": "array",
+              "minItems": 1
+            }
+          ]
+        },
+        "sql_column": {
+          "$ref": "#/$defs/word"
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "source"
+          ]
+        },
+        {
+          "required": [
+            "database"
+          ]
+        },
+        {
+          "required": [
+            "db"
+          ]
+        },
+        {
+          "required": [
+            "file"
+          ]
+        },
+        {
+          "required": [
+            "sqlite_file"
+          ]
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "observations": {
+        "file": "trial.csv",
+        "table": null
+      },
+      "roster": null,
+      "identity": "plot_id",
+      "arm": "cultivar_code",
+      "reading": "SPAD",
+      "unit": "SPAD",
+      "quality": "qc",
+      "pass_values": [
+        "pass"
+      ],
+      "fence": 1.5,
+      "narrative": "Accepted plots = {{primary_n}}.",
+      "responses": {}
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "roster"
+        ],
+        "properties": {
+          "roster": {
+            "type": "object"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "identity": {
+            "$ref": "#/$defs/word"
+          }
+        }
+      }
+    },
+    {
+      "anyOf": [
+        {
+          "required": [
+            "reading"
+          ],
+          "properties": {
+            "reading": {
+              "$ref": "#/$defs/word"
+            }
+          }
+        },
+        {
+          "required": [
+            "tests"
+          ],
+          "properties": {
+            "tests": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "required": [
+            "method"
+          ],
+          "properties": {
+            "method": {
+              "enum": [
+                "exploratory",
+                "pearson",
+                "spearman",
+                "wilcoxon",
+                "paired_t"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

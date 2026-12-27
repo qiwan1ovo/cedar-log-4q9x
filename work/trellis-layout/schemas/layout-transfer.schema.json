@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Trellis Layout — template migration and research presentations",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "draft": {"anyOf": [{"$ref": "#/$defs/deck"}, {"type": "null"}]},
+    "template": {"type": "string", "pattern": "^[^:\\\\]+\\.[pP](?:[pP][tT]|[oO][tT])[xX]$"},
+    "deliver": {"$ref": "#/$defs/deck"},
+    "layouts": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+    "flatten_groups": {"type": "boolean", "default": false},
+    "body_pt": {"type": "integer", "minimum": 10, "maximum": 44},
+    "title_pt": {"type": "integer", "minimum": 14, "maximum": 54},
+    "min_pt": {"type": "integer", "minimum": 10, "maximum": 28},
+    "step_pt": {"type": "integer", "minimum": 1, "maximum": 4},
+    "table_style": {
+      "type": "object",
+      "properties": {
+        "header_fill": {"$ref": "#/$defs/fill"},
+        "body_fill": {"$ref": "#/$defs/fill"},
+        "stripe_fill": {"$ref": "#/$defs/fill"}
+      }
+    },
+    "pages": {"type": "array", "items": {"$ref": "#/$defs/page"}},
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["slide", "type", "file", "columns"],
+        "properties": {
+          "slide": {"type": "integer", "minimum": 1},
+          "type": {"enum": ["table", "chart"]},
+          "file": {"type": "string", "pattern": "^[^:\\\\]+\\.[cCtT][sS][vV]$"},
+          "columns": {"$ref": "#/$defs/columns"},
+          "chart_type": {"enum": ["column", "bar", "line"]}
+        }
+      }
+    },
+    "document_sources": {"type": "object", "additionalProperties": {"type": "object"}},
+    "page_plan": {"type": "array", "items": {"type": "object"}},
+    "responses": {"type": "object"}
+  },
+  "$defs": {
+    "deck": {"type": "string", "pattern": "^[^:\\\\]+\\.[pP][pP][tT][xX]$"},
+    "fill": {"type": "string", "pattern": "^(?:transparent|#[0-9a-fA-F]{6}|[0-9a-fA-F]{6}|accent[1-6])$"},
+    "file": {"type": "string", "minLength": 1, "pattern": "^[^:\\\\]+$"},
+    "lines": {"type": "array", "items": {"type": "string"}},
+    "body": {"anyOf": [{"type": "string"}, {"$ref": "#/$defs/lines"}]},
+    "columns": {
+      "type": "array", "minItems": 2, "maxItems": 26, "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "reference": {
+      "type": "object",
+      "anyOf": [{"required": ["file"]}, {"required": ["source"]}, {"required": ["path"]}],
+      "properties": {
+        "file": {"$ref": "#/$defs/file"},
+        "source": {"$ref": "#/$defs/file"},
+        "path": {"$ref": "#/$defs/file"},
+        "page": {"type": "integer", "minimum": 1},
+        "figure": {"type": ["string", "integer"]},
+        "table": {"type": ["string", "integer"]}
+      }
+    },
+    "provenance": {
+      "description": "Original file and optional page, figure/table, conditions and uncertainty.",
+      "anyOf": [{"$ref": "#/$defs/reference"}, {"$ref": "#/$defs/file"}]
+    },
+    "picture": {
+      "anyOf": [
+        {"$ref": "#/$defs/file"},
+        {
+          "allOf": [{"$ref": "#/$defs/reference"}],
+          "properties": {
+            "box": {
+              "description": "PDF crop in points [x0, y0, x1, y1] from the upper left. Page numbers start at 1.",
+              "type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}
+            },
+            "alt": {"type": "string"}, "caption": {"type": "string"}
+          },
+          "dependentRequired": {"page": ["box"], "box": ["page"]}
+        }
+      ]
+    },
+    "table": {
+      "type": "object",
+      "anyOf": [{"required": ["file", "columns"]}, {"required": ["headers", "rows"]}],
+      "properties": {
+        "file": {"$ref": "#/$defs/file"}, "columns": {"$ref": "#/$defs/columns"},
+        "headers": {"type": "array", "minItems": 1, "items": {"type": ["string", "number", "null"]}},
+        "rows": {"type": "array", "items": {
+          "type": "array", "minItems": 1, "items": {"type": ["string", "number", "null"]}
+        }}
+      }
+    },
+    "measurements": {"type": "array", "minItems": 1, "items": {"type": ["string", "number"]}},
+    "chart": {
+      "type": "object",
+      "anyOf": [
+        {"required": ["file", "columns"]},
+        {"required": ["categories", "series"]},
+        {"required": ["categories", "values"]}
+      ],
+      "properties": {
+        "file": {"$ref": "#/$defs/file"}, "columns": {"$ref": "#/$defs/columns"},
+        "chart_type": {"enum": ["column", "bar", "line"]},
+        "categories": {"$ref": "#/$defs/measurements"},
+        "values": {"$ref": "#/$defs/measurements"},
+        "series": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "required": ["name", "values"],
+          "properties": {"name": {"type": "string"}, "values": {"$ref": "#/$defs/measurements"}}
+        }}
+      }
+    },
+    "metric": {
+      "type": "object", "required": ["label", "value"],
+      "properties": {
+        "label": {"type": "string", "minLength": 1},
+        "value": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "number"}]},
+        "unit": {"type": "string"}
+      }
+    },
+    "exhibit": {
+      "anyOf": [
+        {"$ref": "#/$defs/body"},
+        {"$ref": "#/$defs/picture"},
+        {
+          "type": "object",
+          "anyOf": [
+            {"required": ["picture"]}, {"required": ["image"]}, {"required": ["table"]},
+            {"required": ["chart"]}, {"required": ["text"]}, {"required": ["body"]},
+            {"required": ["lines"]}, {"required": ["bullets"]}, {"required": ["type"]}, {"required": ["kind"]}
+          ],
+          "properties": {
+            "picture": {"$ref": "#/$defs/picture"}, "image": {"$ref": "#/$defs/picture"},
+            "table": {"$ref": "#/$defs/table"}, "chart": {"$ref": "#/$defs/chart"},
+            "text": {"$ref": "#/$defs/body"}, "body": {"$ref": "#/$defs/body"},
+            "lines": {"$ref": "#/$defs/lines"}, "bullets": {"$ref": "#/$defs/lines"}
+          }
+        }
+      ]
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "title": {"type": "string"}, "heading": {"type": "string"}, "subtitle": {"type": "string"},
+        "lines": {"$ref": "#/$defs/lines"}, "bullets": {"$ref": "#/$defs/lines"}, "body": {"$ref": "#/$defs/body"},
+        "layout": {"anyOf": [{"type": "integer", "minimum": 1}, {"type": "string", "minLength": 1}]},
+        "notes": {"type": "string"}, "credit": {"type": "string"},
+        "table": {"$ref": "#/$defs/table"}, "chart": {"$ref": "#/$defs/chart"},
+        "picture": {"$ref": "#/$defs/picture"}, "image": {"$ref": "#/$defs/picture"},
+        "figures": {"type": "array", "items": {"$ref": "#/$defs/picture"}},
+        "left": {"$ref": "#/$defs/exhibit"}, "right": {"$ref": "#/$defs/exhibit"},
+        "exhibits": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/$defs/exhibit"}},
+        "metrics": {"type": "array", "items": {"$ref": "#/$defs/metric"}},
+        "provenance": {"anyOf": [
+          {"$ref": "#/$defs/provenance"},
+          {"type": "array", "items": {"$ref": "#/$defs/provenance"}}
+        ]}
+      }
+    }
+  },
+  "examples": [
+    {
+      "draft": "rice.pptx", "template": "faculty.pptx", "deliver": "adapted.pptx",
+      "layouts": [1, 2], "body_pt": 18, "title_pt": 28, "min_pt": 14, "step_pt": 2, "responses": {}
+    },
+    {
+      "draft": null, "template": "faculty.pptx",
+      "pages": [
+        {"title": "Wheat at heading", "subtitle": "North station\n2025 harvest"},
+        {
+          "title": "Yield by treatment",
+          "left": {"picture": {"file": "paper.pdf", "page": 2, "box": [42, 186, 298, 420]}},
+          "right": {"table": {"headers": ["Plot", "Yield\n(t/ha)"], "rows": [["A", "6.3"], ["B", ""]]}},
+          "metrics": [{"label": "Plot A", "value": "6.3", "unit": "t/ha"}],
+          "provenance": [{"file": "paper.pdf", "page": 2, "figure": "Fig. 1", "conditions": "Irrigated"}]
+        }
+      ]
+    }
+  ]
+}

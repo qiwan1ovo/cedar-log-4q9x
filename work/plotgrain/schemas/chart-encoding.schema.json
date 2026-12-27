@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plotgrain figure instructions",
+  "description": "Canonical form after expanding file/source/data, x/y/group/z, title and kind aliases. Extra descriptive keys are accepted at every level.",
+  "type": "object",
+  "required": [
+    "plots"
+  ],
+  "properties": {
+    "plots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/plot"
+      }
+    },
+    "expectations": {"$ref": "#/$defs/expectations"},
+    "responses": {
+      "type": "object",
+      "default": {}
+    }
+  },
+  "$defs": {
+    "word": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "optional": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/word"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "columns": {
+      "type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/word"}
+    },
+    "expectations": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "require_gap_breaks": {
+          "type": "array", "items": {"anyOf": [
+            {"type": ["number", "string"]},
+            {"type": "object", "required": ["x", "group"], "additionalProperties": false,
+             "properties": {"x": {"type": ["number", "string"]}, "group": {"$ref": "#/$defs/word"}}}
+          ]}
+        },
+        "preserve_measured_zero": {"type": "boolean"},
+        "expected_groups": {"$ref": "#/$defs/columns"},
+        "min_valid_n": {"type": "integer", "minimum": 0},
+        "exact_valid_n": {"type": "integer", "minimum": 0},
+        "require_zero_baseline": {"type": "boolean"},
+        "expected_whiskers": {"enum": ["none", "SD", "SE", "CI95"]},
+        "expected_source": {"anyOf": [
+          {"$ref": "#/$defs/word"},
+          {"type": "object", "required": ["file"], "additionalProperties": false,
+           "properties": {"file": {"$ref": "#/$defs/word"}, "relation": {"$ref": "#/$defs/optional"},
+                          "table": {"$ref": "#/$defs/optional"}}}
+        ]},
+        "expected_columns": {"anyOf": [
+          {"$ref": "#/$defs/columns"},
+          {"type": "object", "minProperties": 1,
+           "propertyNames": {"enum": ["x", "y", "group", "hue", "z", "horizontal", "vertical", "split", "value", "y_cols"]},
+           "properties": {"y_cols": {"$ref": "#/$defs/columns"}}, "additionalProperties": {"$ref": "#/$defs/word"}}
+        ]}
+      }
+    },
+    "plot": {
+      "type": "object",
+      "required": [
+        "feed",
+        "mode",
+        "horizontal"
+      ],
+      "properties": {
+        "feed": {
+          "type": "object",
+          "required": [
+            "file"
+          ],
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/word"
+            },
+            "relation": {
+              "$ref": "#/$defs/optional"
+            }
+          }
+        },
+        "stem": {
+          "$ref": "#/$defs/word"
+        },
+        "mode": {
+          "enum": [
+            "strip",
+            "bar",
+            "count",
+            "scatter",
+            "trend",
+            "ecdf",
+            "box",
+            "violin",
+            "hist",
+            "heatmap",
+            "stacked"
+          ]
+        },
+        "horizontal": {
+          "$ref": "#/$defs/word"
+        },
+        "vertical": {
+          "$ref": "#/$defs/optional"
+        },
+        "split": {
+          "$ref": "#/$defs/optional",
+          "default": null
+        },
+        "value": {
+          "$ref": "#/$defs/optional",
+          "default": null
+        },
+        "gap_policy": {"enum": ["break_missing", "break_shared_x", "connect"], "default": "break_missing"},
+        "missing_tokens": {"type": "array", "items": {"type": "string"}},
+        "y_cols": {"$ref": "#/$defs/columns"},
+        "series_name": {"$ref": "#/$defs/word"},
+        "value_name": {"$ref": "#/$defs/word"},
+        "expectations": {"$ref": "#/$defs/expectations"},
+        "bins": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 100
+            },
+            {
+              "const": "auto"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "agg": {
+          "enum": [
+            "sum",
+            "mean",
+            "count"
+          ]
+        },
+        "fit": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "ols"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "annotations": {
+          "anyOf": [
+            {
+              "type": "array"
+            },
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "whiskers": {
+          "enum": [
+            "none",
+            "SD",
+            "SE",
+            "CI95"
+          ],
+          "default": "none"
+        },
+        "origin": {
+          "const": 0,
+          "default": 0
+        },
+        "palette": {
+          "const": "Okabe-Ito",
+          "default": "Okabe-Ito"
+        },
+        "N": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dpi": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 1200,
+          "default": 320
+        },
+        "xlabel": {
+          "$ref": "#/$defs/word"
+        },
+        "ylabel": {
+          "$ref": "#/$defs/word"
+        },
+        "headline": {
+          "$ref": "#/$defs/word"
+        },
+        "names": {
+          "type": "object",
+          "properties": {
+            "svg": {
+              "$ref": "#/$defs/word"
+            },
+            "png": {
+              "$ref": "#/$defs/word"
+            },
+            "caption": {
+              "$ref": "#/$defs/word"
+            },
+            "points": {
+              "$ref": "#/$defs/word"
+            },
+            "pdf": {
+              "$ref": "#/$defs/word"
+            }
+          },
+          "default": {}
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "ecdf",
+                  "count",
+                  "hist"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vertical": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "strip",
+                  "bar",
+                  "scatter",
+                  "trend",
+                  "box",
+                  "violin",
+                  "heatmap"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vertical": {
+                "$ref": "#/$defs/word"
+              }
+            },
+            "anyOf": [{"required": ["vertical"]}, {"required": ["y_cols"]}]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "strip",
+                  "count",
+                  "scatter",
+                  "ecdf",
+                  "box",
+                  "violin",
+                  "hist",
+                  "heatmap",
+                  "stacked"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "whiskers": {
+                "const": "none"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "plots": [
+        {
+          "feed": {
+            "file": "rice.csv",
+            "relation": null
+          },
+          "stem": "crop",
+          "mode": "strip",
+          "horizontal": "cultivar_code",
+          "vertical": "SPAD",
+          "split": null,
+          "whiskers": "none",
+          "origin": 0,
+          "palette": "Okabe-Ito",
+          "N": 6,
+          "dpi": 320,
+          "xlabel": "Cultivar",
+          "ylabel": "Leaf chlorophyll (SPAD)",
+          "headline": "Rice at tillering"
+        }
+      ],
+      "responses": {}
+    }
+  ]
+}

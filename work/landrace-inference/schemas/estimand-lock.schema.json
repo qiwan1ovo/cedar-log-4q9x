@@ -1,0 +1,665 @@
+{
+  "title": "Landrace Inference analysis decisions",
+  "type": "object",
+  "required": [
+    "feed"
+  ],
+  "properties": {
+    "feed": {
+      "type": "object",
+      "required": [
+        "file"
+      ],
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/token"
+        },
+        "relation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "sql": {
+          "$ref": "#/$defs/token"
+        },
+        "table": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "columns": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "identifier",
+              "factor",
+              "numeric",
+              "ignore"
+            ]
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "unit": {
+            "type": "string",
+            "default": ""
+          },
+          "rationale": {
+            "$ref": "#/$defs/token"
+          },
+          "unit_column": {
+            "$ref": "#/$defs/token"
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/question"
+          },
+          {
+            "$ref": "#/$defs/trial_question"
+          }
+        ]
+      }
+    },
+    "responses": {
+      "type": "object",
+      "default": {}
+    },
+    "missing_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "report_file": {
+      "type": "string",
+      "pattern": "^.+\\.md$"
+    },
+    "estimate_file": {
+      "type": "string",
+      "pattern": "^.+\\.json$"
+    },
+    "sql": {
+      "$ref": "#/$defs/token"
+    },
+    "mode": {
+      "enum": [
+        "manual",
+        "auto"
+      ]
+    },
+    "duplicates": {
+      "enum": [
+        "keep",
+        "drop_exact"
+      ],
+      "default": "keep"
+    },
+    "derive": {
+      "default": {},
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/token"
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "column",
+              "expression"
+            ],
+            "properties": {
+              "column": {
+                "$ref": "#/$defs/token"
+              },
+              "expression": {
+                "$ref": "#/$defs/token"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "column_roles": {
+      "$ref": "#/$defs/trial_roles",
+      "default": {}
+    },
+    "primary_question": {
+      "$ref": "#/$defs/token"
+    },
+    "units": {
+      "$ref": "#/$defs/measurement_units"
+    },
+    "unit_column": {
+      "$ref": "#/$defs/unit_column"
+    },
+    "practical_threshold": {
+      "type": "number",
+      "minimum": 0
+    },
+    "source": {
+      "$ref": "#/$defs/trial_source"
+    },
+    "title": {
+      "$ref": "#/$defs/token"
+    },
+    "study_context": {
+      "type": "string"
+    },
+    "conclusions": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "file_bindings": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/token"
+      }
+    }
+  },
+  "$defs": {
+    "token": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "labels": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/token"
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "tag",
+        "kind",
+        "outcome",
+        "primary",
+        "estimand"
+      ],
+      "properties": {
+        "tag": {
+          "$ref": "#/$defs/token"
+        },
+        "kind": {
+          "enum": [
+            "groups",
+            "binary",
+            "regression",
+            "paired",
+            "correlation"
+          ]
+        },
+        "outcome": {
+          "$ref": "#/$defs/token"
+        },
+        "primary": {
+          "enum": [
+            "anova",
+            "welch",
+            "kruskal",
+            "fisher",
+            "hc3",
+            "paired_t",
+            "wilcoxon",
+            "pearson",
+            "spearman",
+            "welch_anova",
+            "ols"
+          ]
+        },
+        "estimand": {
+          "$ref": "#/$defs/token"
+        },
+        "factor": {
+          "$ref": "#/$defs/token"
+        },
+        "levels": {
+          "$ref": "#/$defs/labels",
+          "minItems": 2
+        },
+        "event": {
+          "$ref": "#/$defs/token"
+        },
+        "predictors": {
+          "$ref": "#/$defs/labels",
+          "minItems": 1
+        },
+        "subject": {
+          "$ref": "#/$defs/token"
+        },
+        "predictor": {
+          "$ref": "#/$defs/token"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "unit_column": {
+          "$ref": "#/$defs/unit_column"
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "groups"
+            },
+            "primary": {
+              "enum": [
+                "anova",
+                "welch",
+                "kruskal",
+                "welch_anova"
+              ]
+            }
+          },
+          "required": [
+            "factor",
+            "levels"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "binary"
+            },
+            "primary": {
+              "const": "fisher"
+            },
+            "levels": {
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "factor",
+            "levels",
+            "event"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "regression"
+            },
+            "primary": {
+              "enum": [
+                "hc3",
+                "ols"
+              ]
+            }
+          },
+          "required": [
+            "predictors"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "paired"
+            },
+            "primary": {
+              "enum": [
+                "paired_t",
+                "wilcoxon"
+              ]
+            },
+            "levels": {
+              "$ref": "#/$defs/labels",
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "factor",
+            "levels",
+            "subject"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "correlation"
+            },
+            "primary": {
+              "enum": [
+                "pearson",
+                "spearman"
+              ]
+            }
+          },
+          "required": [
+            "predictor"
+          ]
+        }
+      ]
+    },
+    "trial_question": {
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "describe",
+            "auto",
+            "welch_t",
+            "student_t",
+            "mann_whitney",
+            "anova",
+            "welch_anova",
+            "kruskal",
+            "paired_t",
+            "wilcoxon",
+            "pearson",
+            "spearman",
+            "chi_square",
+            "fisher",
+            "ols"
+          ]
+        },
+        "name": {
+          "$ref": "#/$defs/token"
+        },
+        "primary": {
+          "type": "boolean"
+        },
+        "feed": {
+          "$ref": "#/$defs/trial_source"
+        },
+        "source": {
+          "$ref": "#/$defs/trial_source"
+        },
+        "table": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "sql": {
+          "$ref": "#/$defs/token"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "unit_column": {
+          "$ref": "#/$defs/unit_column"
+        },
+        "practical_threshold": {
+          "type": "number",
+          "minimum": 0
+        },
+        "where": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "array"
+            }
+          ]
+        },
+        "narrative": {
+          "type": "string"
+        },
+        "question_text": {
+          "type": "string"
+        }
+      }
+    },
+    "measurement_units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "unit_column": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/token"
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/token"
+          }
+        }
+      ]
+    },
+    "trial_role": {
+      "enum": [
+        "identifier",
+        "factor",
+        "numeric",
+        "ignore",
+        "id",
+        "categorical",
+        "group",
+        "continuous",
+        "outcome",
+        "predictor"
+      ]
+    },
+    "trial_roles": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/trial_role"
+          },
+          {
+            "type": "object",
+            "required": [
+              "role"
+            ],
+            "properties": {
+              "role": {
+                "$ref": "#/$defs/trial_role"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "unit_column": {
+                "$ref": "#/$defs/token"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "trial_source": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/token"
+        },
+        {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "file"
+              ]
+            },
+            {
+              "required": [
+                "path"
+              ]
+            },
+            {
+              "required": [
+                "source"
+              ]
+            },
+            {
+              "required": [
+                "data"
+              ]
+            }
+          ],
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/token"
+            },
+            "relation": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "sql": {
+              "$ref": "#/$defs/token"
+            },
+            "table": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            },
+            "path": {
+              "$ref": "#/$defs/token"
+            },
+            "source": {
+              "$ref": "#/$defs/token"
+            },
+            "data": {
+              "$ref": "#/$defs/token"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "feed": {
+        "file": "wheat.csv",
+        "relation": null
+      },
+      "columns": {
+        "cultivar_code": {
+          "role": "factor",
+          "confirmed": true,
+          "unit": ""
+        },
+        "leaf": {
+          "role": "numeric",
+          "confirmed": true,
+          "unit": "SPAD"
+        }
+      },
+      "questions": [
+        {
+          "tag": "greenness",
+          "kind": "groups",
+          "outcome": "leaf",
+          "factor": "cultivar_code",
+          "levels": [
+            "1",
+            "2",
+            "3"
+          ],
+          "primary": "welch_anova",
+          "estimand": "Differences in mean leaf SPAD across cultivars"
+        }
+      ],
+      "responses": {}
+    },
+    {
+      "mode": "auto",
+      "feed": {
+        "file": "plots.csv"
+      },
+      "derive": {
+        "yield_ha": "grain_kg / area * 10000"
+      }
+    },
+    {
+      "feed": {
+        "file": "wheat.csv"
+      },
+      "column_roles": {
+        "arm": "factor",
+        "SPAD": "numeric"
+      },
+      "questions": [
+        {
+          "method": "welch_t",
+          "group": "arm",
+          "outcome": "SPAD"
+        }
+      ]
+    },
+    {
+      "feed": {
+        "file": "harvest.sqlite",
+        "table": "grain"
+      },
+      "column_roles": {
+        "cultivar": "factor",
+        "yield": {
+          "role": "numeric",
+          "unit": "t/ha"
+        }
+      },
+      "primary_question": "yield_by_cultivar",
+      "units": {
+        "water": "mm"
+      },
+      "questions": [
+        {
+          "name": "yield_by_cultivar",
+          "method": "welch_t",
+          "outcome": "yield",
+          "group": "cultivar",
+          "levels": [
+            "local",
+            "check"
+          ],
+          "practical_threshold": 0.2
+        },
+        {
+          "name": "soil_water",
+          "method": "describe",
+          "source": "water.csv",
+          "outcome": "water",
+          "unit": "mm"
+        }
+      ]
+    }
+  ]
+}

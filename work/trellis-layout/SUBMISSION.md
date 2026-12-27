@@ -20,16 +20,18 @@
 
 ## 离线验收
 
-以本机 Python 3.14.3 运行下列命令。耗时为同一轮顺序执行的实测值，含进程启动的时间另列。
+本机使用 Python 3.14.3。两轮均按表中顺序执行，墙钟时间包含进程启动。限用逻辑处理器 0–15 的设置仅在该轮 PowerShell 进程及其子进程中生效。
 
-| 命令 | 结果 | 墙钟时间 |
-|---|---|---:|
-| `python3 -B fixtures/smoke_check.py` | `PASS: trellis-layout offline field presentation verified` | 2.709 秒 |
-| `python3 -B audit/tool_probes.py` | `TOOL PROBES: 9/9 passed` | 4.866 秒 |
-| `python3 -B -m unittest discover -s tests -v` | 72 项全部通过，测试器计时 63.174 秒 | 64.213 秒 |
-| 三条命令合计 | 0 失败、0 错误、0 跳过 | 71.793 秒 |
+| 命令 | 结果 | 默认调度墙钟时间 | 逻辑处理器 0–15 墙钟时间 |
+|---|---|---:|---:|
+| `python -B fixtures/smoke_check.py` | `PASS: trellis-layout offline field presentation verified` | 2.455 秒 | 2.355 秒 |
+| `python -B audit/tool_probes.py` | `TOOL PROBES: 9/9 passed` | 5.144 秒 | 4.952 秒 |
+| `python -B -m unittest discover -s tests -v` | 73 项全部通过 | 95.695 秒 | 57.237 秒 |
+| 三条命令合计 | 0 失败、0 错误、0 跳过 | 103.302 秒 | 64.551 秒 |
 
-原目录中四个测试文件实际包含 47 项用例，全部保留。新增 25 项覆盖 RGB 归因、零退化回滚、可选输入、论文建稿、主题变换、标题层级和原生展件。冒烟测试独立走原生回读，九项探针保留原六项，再检查浅色条纹行白字、局部相交和未动页退化。
+`unittest` 内部计时分别为 94.773 秒和 56.419 秒。本机默认调度下未达到 70 秒目标。限用逻辑处理器 0–15 的一轮达到目标，可在独立 PowerShell 窗口中先执行 `(Get-Process -Id $PID).ProcessorAffinity = [IntPtr]65535` 复测。
+
+原有 47 项用例全部保留。新增 26 项覆盖 RGB 归因、零退化回滚、可选输入、论文建稿、主题变换、标题层级和原生展件。无草稿回放用例分别在单模板和多模板目录中调用 `reproduce.py`，核对退出码及交付 PPTX 的逐字节一致性。冒烟测试独立走原生回读，九项探针保留原六项，再检查浅色条纹行白字、局部相交和未动页退化。
 
 两次启动 LibreOffice，共串行导出三份真实 PDF。首次批量导出两份初稿，按 PPTX 字节的 SHA-256 与实际 CLI 构建结果逐份配对。第二次只导出修复稿。
 

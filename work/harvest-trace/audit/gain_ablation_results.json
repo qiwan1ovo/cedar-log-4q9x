@@ -1,0 +1,2413 @@
+{
+  "scope": "仅本机合成对照，不替代平台正式对照",
+  "summary": {
+    "baseline": {
+      "cases": 15,
+      "passed": 2,
+      "primary_correct": 3,
+      "primary_accuracy": 0.2,
+      "files_present": 42,
+      "files_required": 47,
+      "required_coverage": 0.8936170212765957,
+      "false_completed": 13,
+      "manual_rewrite_steps": 19,
+      "wide_tables_verified": 0,
+      "elapsed_seconds": 0.092748
+    },
+    "full": {
+      "cases": 15,
+      "passed": 15,
+      "primary_correct": 15,
+      "primary_accuracy": 1.0,
+      "files_present": 47,
+      "files_required": 47,
+      "required_coverage": 1.0,
+      "false_completed": 0,
+      "manual_rewrite_steps": 0,
+      "wide_tables_verified": 15,
+      "elapsed_seconds": 8.930177
+    },
+    "quick": {
+      "cases": 15,
+      "passed": 15,
+      "primary_correct": 15,
+      "primary_accuracy": 1.0,
+      "files_present": 47,
+      "files_required": 47,
+      "required_coverage": 1.0,
+      "false_completed": 0,
+      "manual_rewrite_steps": 0,
+      "wide_tables_verified": 15,
+      "elapsed_seconds": 4.886529
+    },
+    "same_artifacts": 15,
+    "run_seconds": 4.757716,
+    "staged_seconds_after_inspect": 8.712429,
+    "ablations_reproduced": 6,
+    "ablation_count": 6
+  },
+  "cases": [
+    {
+      "case": "per_endpoint",
+      "expected": {
+        "y_n": 5,
+        "y_mean": 14.2,
+        "x_n": 6,
+        "x_mean": 2.1666666666666665
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "y_n": 5,
+          "y_mean": 14.2,
+          "x_n": 5,
+          "x_mean": 1.8
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 1,
+        "elapsed_seconds": 0.007554,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "x_n",
+              "expected": 6,
+              "observed": 5
+            },
+            {
+              "metric": "x_mean",
+              "expected": 2.1666666666666665,
+              "observed": 1.8
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "y_n": 5,
+          "y_mean": 14.2,
+          "x_n": 6,
+          "x_mean": 2.1666666666666665
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.072722,
+          "init": 0.035093,
+          "build": 0.82889,
+          "verify": 0.179958,
+          "finalize": 0.158004
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 1.274667,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "y_n": 5,
+          "y_mean": 14.2,
+          "x_n": 6,
+          "x_mean": 2.1666666666666665
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.007372,
+          "run": 0.299795
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.307167,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "replicate_rows",
+      "expected": {
+        "yield_n": 6,
+        "yield_mean": 16.0
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "yield_n": 5,
+          "yield_mean": 17.2
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 1,
+        "elapsed_seconds": 0.005232,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "yield_n",
+              "expected": 6,
+              "observed": 5
+            },
+            {
+              "metric": "yield_mean",
+              "expected": 16.0,
+              "observed": 17.2
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "yield_n": 6,
+          "yield_mean": 16.0
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.007714,
+          "init": 0.030827,
+          "build": 0.090647,
+          "verify": 0.163474,
+          "finalize": 0.156341
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.449003,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "yield_n": 6,
+          "yield_mean": 16.0
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.007367,
+          "run": 0.274125
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.281492,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "rank_five",
+      "expected": {
+        "rank_n": 5,
+        "rank_estimate": 1.0,
+        "rank_p": 0.016666666666666666,
+        "rank_p_method": "exact_permutation"
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "rank_n": 5,
+          "rank_estimate": 0.9999999999999999,
+          "rank_p": 1.4042654220543602e-24,
+          "rank_p_method": "asymptotic_t"
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 1,
+        "elapsed_seconds": 0.006799,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "rank_p",
+              "expected": 0.016666666666666666,
+              "observed": 1.4042654220543602e-24
+            },
+            {
+              "metric": "rank_p_method",
+              "expected": "exact_permutation",
+              "observed": "asymptotic_t"
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "rank_n": 5,
+          "rank_estimate": 1.0,
+          "rank_p": 0.016666666666666666,
+          "rank_p_method": "exact_permutation"
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 5,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.010241,
+          "init": 0.030413,
+          "build": 0.089225,
+          "verify": 0.172418,
+          "finalize": 0.145788
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.448085,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "rank_n": 5,
+          "rank_estimate": 1.0,
+          "rank_p": 0.016666666666666666,
+          "rank_p_method": "exact_permutation"
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 5,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.006943,
+          "run": 0.270648
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.277591,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "contract_aliases",
+      "expected": {
+        "yield_n": 3,
+        "yield_mean": 12.0
+      },
+      "required_files": [
+        "report.md",
+        "analysis-report.md",
+        "tables/cleaned.csv",
+        "metrics.json",
+        "figures/comparison.svg"
+      ],
+      "baseline": {
+        "observed": {
+          "yield_n": 3,
+          "yield_mean": 12.0
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 5,
+        "present_n": 0,
+        "false_completed": true,
+        "manual_rewrite_steps": 5,
+        "elapsed_seconds": 0.007693,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [
+            "report.md",
+            "analysis-report.md",
+            "tables/cleaned.csv",
+            "metrics.json",
+            "figures/comparison.svg"
+          ],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "yield_n": 3,
+          "yield_mean": 12.0
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 3,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.010512,
+          "init": 0.038684,
+          "build": 0.623791,
+          "verify": 0.321639,
+          "finalize": 0.303467
+        },
+        "required_n": 5,
+        "present_n": 5,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 1.298093,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "yield_n": 3,
+          "yield_mean": 12.0
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 3,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.007783,
+          "run": 0.579628
+        },
+        "required_n": 5,
+        "present_n": 5,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.587411,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "sql_match",
+      "expected": {
+        "yield_mean": 16.0,
+        "checks": 1,
+        "differences": {
+          "overall": 0.0
+        },
+        "metrics_reconciled": true
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": null,
+          "differences": null,
+          "metrics_reconciled": null
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 1,
+        "elapsed_seconds": 0.00738,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "checks",
+              "expected": 1,
+              "observed": null
+            },
+            {
+              "metric": "differences",
+              "expected": {
+                "overall": 0.0
+              },
+              "observed": null
+            },
+            {
+              "metric": "metrics_reconciled",
+              "expected": true,
+              "observed": null
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 1,
+          "differences": {
+            "overall": 0.0
+          },
+          "metrics_reconciled": true
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.017642,
+          "init": 0.032465,
+          "build": 0.104598,
+          "verify": 0.198882,
+          "finalize": 0.168604
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.522191,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 1,
+          "differences": {
+            "overall": 0.0
+          },
+          "metrics_reconciled": true
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.008382,
+          "run": 0.284205
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.292587,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "sql_block",
+      "expected": {
+        "yield_mean": 16.0,
+        "checks": 1,
+        "differences": {
+          "overall": 1.0
+        },
+        "metrics_reconciled": false
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": null,
+          "differences": null,
+          "metrics_reconciled": null
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 2,
+        "elapsed_seconds": 0.001945,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "checks",
+              "expected": 1,
+              "observed": null
+            },
+            {
+              "metric": "differences",
+              "expected": {
+                "overall": 1.0
+              },
+              "observed": null
+            },
+            {
+              "metric": "metrics_reconciled",
+              "expected": false,
+              "observed": null
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": [
+            "Expected partial, found completed"
+          ]
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 1,
+          "differences": {
+            "overall": 1.0
+          },
+          "metrics_reconciled": false
+        },
+        "status": "partial",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.009094,
+          "init": 0.032613,
+          "build": 0.07925,
+          "verify": 0.174493,
+          "finalize": 0.151717
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.447167,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 1,
+          "finalize": 1
+        },
+        "command_diagnostics": {
+          "verify": "",
+          "finalize": ""
+        },
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 1,
+          "differences": {
+            "overall": 1.0
+          },
+          "metrics_reconciled": false
+        },
+        "status": "partial",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.00859,
+          "run": 0.293959
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.302549,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 1
+        },
+        "command_diagnostics": {
+          "run": "SQL 1 (stations.sqlite, group=None) mismatch. SQL=17.0, pipeline=16.0, difference=1.0. Affected metric values.yield_mean.  Check the snapshot, group keys, units, missing codes and filters before inference."
+        },
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "sql_optional",
+      "expected": {
+        "yield_mean": 16.0,
+        "checks": 1,
+        "differences": {
+          "overall": 1.0
+        },
+        "metrics_reconciled": true,
+        "warning": true
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": null,
+          "differences": null,
+          "metrics_reconciled": null,
+          "warning": false
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 1,
+        "elapsed_seconds": 0.006122,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "checks",
+              "expected": 1,
+              "observed": null
+            },
+            {
+              "metric": "differences",
+              "expected": {
+                "overall": 1.0
+              },
+              "observed": null
+            },
+            {
+              "metric": "metrics_reconciled",
+              "expected": true,
+              "observed": null
+            },
+            {
+              "metric": "warning",
+              "expected": true,
+              "observed": false
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 1,
+          "differences": {
+            "overall": 1.0
+          },
+          "metrics_reconciled": true,
+          "warning": true
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.010076,
+          "init": 0.04052,
+          "build": 0.107129,
+          "verify": 0.189078,
+          "finalize": 0.168747
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.51555,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 1,
+          "differences": {
+            "overall": 1.0
+          },
+          "metrics_reconciled": true,
+          "warning": true
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.009142,
+          "run": 0.324653
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.333795,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "group_match",
+      "expected": {
+        "yield_mean": 16.0,
+        "checks": 3,
+        "differences": {
+          "A": 0.0,
+          "B": 0.0,
+          "C": 0.0
+        },
+        "metrics_reconciled": true
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": null,
+          "differences": null,
+          "metrics_reconciled": null
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 1,
+        "elapsed_seconds": 0.002187,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "checks",
+              "expected": 3,
+              "observed": null
+            },
+            {
+              "metric": "differences",
+              "expected": {
+                "A": 0.0,
+                "B": 0.0,
+                "C": 0.0
+              },
+              "observed": null
+            },
+            {
+              "metric": "metrics_reconciled",
+              "expected": true,
+              "observed": null
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 3,
+          "differences": {
+            "A": 0.0,
+            "B": 0.0,
+            "C": 0.0
+          },
+          "metrics_reconciled": true
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.010721,
+          "init": 0.034327,
+          "build": 0.097915,
+          "verify": 0.18748,
+          "finalize": 0.156699
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.487142,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 3,
+          "differences": {
+            "A": 0.0,
+            "B": 0.0,
+            "C": 0.0
+          },
+          "metrics_reconciled": true
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.008834,
+          "run": 0.285646
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.29448,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "group_block",
+      "expected": {
+        "yield_mean": 16.0,
+        "checks": 3,
+        "differences": {
+          "A": 0.0,
+          "B": 0.0,
+          "C": 3.0
+        },
+        "metrics_reconciled": false
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": null,
+          "differences": null,
+          "metrics_reconciled": null
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 2,
+        "elapsed_seconds": 0.00491,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "checks",
+              "expected": 3,
+              "observed": null
+            },
+            {
+              "metric": "differences",
+              "expected": {
+                "A": 0.0,
+                "B": 0.0,
+                "C": 3.0
+              },
+              "observed": null
+            },
+            {
+              "metric": "metrics_reconciled",
+              "expected": false,
+              "observed": null
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": [
+            "Expected partial, found completed"
+          ]
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 3,
+          "differences": {
+            "A": 0.0,
+            "B": 0.0,
+            "C": 3.0
+          },
+          "metrics_reconciled": false
+        },
+        "status": "partial",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.009368,
+          "init": 0.032952,
+          "build": 0.089859,
+          "verify": 0.176996,
+          "finalize": 0.163408
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.472583,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 1,
+          "finalize": 1
+        },
+        "command_diagnostics": {
+          "verify": "",
+          "finalize": ""
+        },
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 3,
+          "differences": {
+            "A": 0.0,
+            "B": 0.0,
+            "C": 3.0
+          },
+          "metrics_reconciled": false
+        },
+        "status": "partial",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.008418,
+          "run": 0.30364
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.312058,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 1
+        },
+        "command_diagnostics": {
+          "run": "SQL 1 (stations.sqlite, group=C) mismatch. SQL=25.5, pipeline=22.5, difference=3.0. Affected metric contrasts.tests.yield.groups_by_arm.{group}.mean.  Check the snapshot, group keys, units, missing codes and filters before inference."
+        },
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "ols_1000",
+      "expected": {
+        "fit_n": 1000,
+        "fit_estimate": 2.0,
+        "fit_r_squared": 0.9901234567901235,
+        "vif_x": 401.0
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "fit_n": 1000,
+          "fit_estimate": 1.9999999999999856,
+          "fit_r_squared": 0.9901234567901235,
+          "vif_x": 400.9999999995965
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.009631,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "full": {
+        "observed": {
+          "fit_n": 1000,
+          "fit_estimate": 1.999999999999873,
+          "fit_r_squared": 0.9901234567901235,
+          "vif_x": 400.99999999999693
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 1000,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.017524,
+          "init": 0.035845,
+          "build": 0.122218,
+          "verify": 0.213273,
+          "finalize": 0.194245
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.583105,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "fit_n": 1000,
+          "fit_estimate": 1.999999999999873,
+          "fit_r_squared": 0.9901234567901235,
+          "vif_x": 400.99999999999693
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 1000,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.018086,
+          "run": 0.371998
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.390084,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "matrix_13",
+      "expected": {
+        "scan_n": 31,
+        "columns": 13,
+        "pearson_pairs": 78,
+        "spearman_pairs": 78
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "scan_n": 30,
+          "columns": 13,
+          "pearson_pairs": 78,
+          "spearman_pairs": 78
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 1,
+        "elapsed_seconds": 0.012585,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "scan_n",
+              "expected": 31,
+              "observed": 30
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "scan_n": 31,
+          "columns": 13,
+          "pearson_pairs": 78,
+          "spearman_pairs": 78
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 31,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.009564,
+          "init": 0.033306,
+          "build": 0.116592,
+          "verify": 0.222016,
+          "finalize": 0.189523
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.571001,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "scan_n": 31,
+          "columns": 13,
+          "pearson_pairs": 78,
+          "spearman_pairs": 78
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 31,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.008636,
+          "run": 0.330696
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.339332,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "order_original",
+      "expected": {
+        "arms_difference": -5.0,
+        "arms_contrast_direction": "A - B"
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "arms_difference": -5.0,
+          "arms_contrast_direction": "A - B"
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.005466,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "full": {
+        "observed": {
+          "arms_difference": -5.0,
+          "arms_contrast_direction": "A - B"
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.008299,
+          "init": 0.031407,
+          "build": 0.087587,
+          "verify": 0.17798,
+          "finalize": 0.152363
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.457636,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "arms_difference": -5.0,
+          "arms_contrast_direction": "A - B"
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.00702,
+          "run": 0.278933
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.285953,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "order_reversed",
+      "expected": {
+        "arms_difference": -5.0,
+        "arms_contrast_direction": "A - B"
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "arms_difference": 5.0,
+          "arms_contrast_direction": "B - A"
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 1,
+        "elapsed_seconds": 0.003441,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "arms_difference",
+              "expected": -5.0,
+              "observed": 5.0
+            },
+            {
+              "metric": "arms_contrast_direction",
+              "expected": "A - B",
+              "observed": "B - A"
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "arms_difference": -5.0,
+          "arms_contrast_direction": "A - B"
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.007705,
+          "init": 0.04118,
+          "build": 0.093346,
+          "verify": 0.175212,
+          "finalize": 0.163897
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.48134,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "arms_difference": -5.0,
+          "arms_contrast_direction": "A - B"
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.007552,
+          "run": 0.288815
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.296367,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "precision",
+      "expected": {
+        "yield_mean": 0.0005,
+        "printed_0.0005": true
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "yield_mean": 0.0005,
+          "printed_0.0005": false
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 1,
+        "elapsed_seconds": 0.009755,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "printed_0.0005",
+              "expected": true,
+              "observed": false
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "yield_mean": 0.0005,
+          "printed_0.0005": true
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 2,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.008326,
+          "init": 0.030751,
+          "build": 0.090943,
+          "verify": 0.188489,
+          "finalize": 0.174968
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.493477,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "yield_mean": 0.0005,
+          "printed_0.0005": true
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 2,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.007221,
+          "run": 0.281098
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.288319,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    },
+    {
+      "case": "cleaning",
+      "expected": {
+        "x_n": 4,
+        "x_mean": 2.25,
+        "funnel": [
+          6,
+          5,
+          4,
+          4,
+          4
+        ]
+      },
+      "required_files": [
+        "values.json",
+        "findings.md",
+        "analyzed.csv"
+      ],
+      "baseline": {
+        "observed": {
+          "x_n": 4,
+          "x_mean": 3.0,
+          "funnel": null
+        },
+        "status": "completed",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {},
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": true,
+        "manual_rewrite_steps": 1,
+        "elapsed_seconds": 0.002048,
+        "exit_codes": {},
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [
+            {
+              "metric": "x_mean",
+              "expected": 2.25,
+              "observed": 3.0
+            },
+            {
+              "metric": "funnel",
+              "expected": [
+                6,
+                5,
+                4,
+                4,
+                4
+              ],
+              "observed": null
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": false
+      },
+      "full": {
+        "observed": {
+          "x_n": 4,
+          "x_mean": 2.25,
+          "funnel": [
+            6,
+            5,
+            4,
+            4,
+            4
+          ]
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 4,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.00824,
+          "init": 0.032681,
+          "build": 0.074157,
+          "verify": 0.160075,
+          "finalize": 0.153984
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.429137,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 0,
+          "finalize": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "quick": {
+        "observed": {
+          "x_n": 4,
+          "x_mean": 2.25,
+          "funnel": [
+            6,
+            5,
+            4,
+            4,
+            4
+          ]
+        },
+        "status": "completed",
+        "primary_correct": true,
+        "cleaned_rows": 4,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.007467,
+          "run": 0.289877
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 0,
+        "elapsed_seconds": 0.297344,
+        "exit_codes": {
+          "inspect": 0,
+          "run": 0
+        },
+        "command_diagnostics": {},
+        "failures": {
+          "metrics": [],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": []
+        },
+        "passed": true
+      },
+      "same_artifacts": true
+    }
+  ],
+  "ablations": [
+    {
+      "case": "per_endpoint",
+      "change": "Discard globally incomplete rows before selecting either endpoint.",
+      "with_guard": {
+        "y_n": 5,
+        "y_mean": 14.2,
+        "x_n": 6,
+        "x_mean": 2.1666666666666665
+      },
+      "guard_disabled": {
+        "observed": {
+          "y_n": 5,
+          "y_mean": 14.2,
+          "x_n": 5,
+          "x_mean": 1.8
+        },
+        "status": "partial",
+        "primary_correct": false,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.007476,
+          "init": 0.032354,
+          "build": 0.081133,
+          "verify": 0.162717,
+          "finalize": 0.059647
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 2,
+        "elapsed_seconds": 0.343327,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 1,
+          "finalize": 1
+        },
+        "command_diagnostics": {
+          "verify": "Independent verification failed. Independent statistical check failed for population original_n",
+          "finalize": "Result fields changed since build"
+        },
+        "failures": {
+          "metrics": [
+            {
+              "metric": "x_n",
+              "expected": 6,
+              "observed": 5
+            },
+            {
+              "metric": "x_mean",
+              "expected": 2.1666666666666665,
+              "observed": 1.8
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": [
+            "Expected completed, found partial",
+            "Contract decision or file presence differs from the oracle",
+            "Unexpected command exit codes"
+          ]
+        },
+        "passed": false
+      },
+      "reproduced": true
+    },
+    {
+      "case": "replicate_rows",
+      "change": "Collapse identical source rows without a key.",
+      "with_guard": {
+        "yield_n": 6,
+        "yield_mean": 16.0
+      },
+      "guard_disabled": {
+        "observed": {
+          "yield_n": 5,
+          "yield_mean": 17.2
+        },
+        "status": "partial",
+        "primary_correct": false,
+        "cleaned_rows": 5,
+        "wide_table_valid": false,
+        "stage_seconds": {
+          "inspect": 0.007636,
+          "init": 0.030341,
+          "build": 0.097248,
+          "verify": 0.15634,
+          "finalize": 0.053415
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 2,
+        "elapsed_seconds": 0.34498,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 1,
+          "finalize": 1
+        },
+        "command_diagnostics": {
+          "verify": "Independent verification failed. Changed cleaned record 3 column arm",
+          "finalize": "Result fields changed since build"
+        },
+        "failures": {
+          "metrics": [
+            {
+              "metric": "yield_n",
+              "expected": 6,
+              "observed": 5
+            },
+            {
+              "metric": "yield_mean",
+              "expected": 16.0,
+              "observed": 17.2
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": [
+            "Expected completed, found partial",
+            "Wide-table values or row order differ (expected 6, found 5)",
+            "Contract decision or file presence differs from the oracle",
+            "Unexpected command exit codes"
+          ]
+        },
+        "passed": false
+      },
+      "reproduced": true
+    },
+    {
+      "case": "rank_five",
+      "change": "Use the asymptotic t tail even for five ranked pairs.",
+      "with_guard": {
+        "rank_n": 5,
+        "rank_estimate": 1.0,
+        "rank_p": 0.016666666666666666,
+        "rank_p_method": "exact_permutation"
+      },
+      "guard_disabled": {
+        "observed": {
+          "rank_n": 5,
+          "rank_estimate": 1.0,
+          "rank_p": 0.0,
+          "rank_p_method": "asymptotic_t"
+        },
+        "status": "partial",
+        "primary_correct": false,
+        "cleaned_rows": 5,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.007476,
+          "init": 0.030935,
+          "build": 0.078629,
+          "verify": 0.15454,
+          "finalize": 0.055869
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 2,
+        "elapsed_seconds": 0.327449,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 1,
+          "finalize": 1
+        },
+        "command_diagnostics": {
+          "verify": "Independent verification failed. Independent statistical check failed for tail method",
+          "finalize": "Result fields changed since build"
+        },
+        "failures": {
+          "metrics": [
+            {
+              "metric": "rank_p",
+              "expected": 0.016666666666666666,
+              "observed": 0.0
+            },
+            {
+              "metric": "rank_p_method",
+              "expected": "exact_permutation",
+              "observed": "asymptotic_t"
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": [
+            "Expected completed, found partial",
+            "Contract decision or file presence differs from the oracle",
+            "Unexpected command exit codes"
+          ]
+        },
+        "passed": false
+      },
+      "reproduced": true
+    },
+    {
+      "case": "contract_aliases",
+      "change": "Disable automatic inference of published roles.",
+      "with_guard": {
+        "yield_n": 3,
+        "yield_mean": 12.0
+      },
+      "guard_disabled": {
+        "observed": {
+          "yield_n": null,
+          "yield_mean": null
+        },
+        "status": "partial",
+        "primary_correct": false,
+        "cleaned_rows": null,
+        "wide_table_valid": false,
+        "stage_seconds": {
+          "inspect": 0.008012,
+          "init": 0.035659,
+          "build": 0.030051
+        },
+        "required_n": 5,
+        "present_n": 0,
+        "false_completed": false,
+        "manual_rewrite_steps": 7,
+        "elapsed_seconds": 0.073722,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 1
+        },
+        "command_diagnostics": {
+          "build": "Assign output names for analysis-report.md, figures/comparison.svg, metrics.json, report.md, tables/cleaned.csv"
+        },
+        "failures": {
+          "metrics": [
+            {
+              "metric": "yield_n",
+              "expected": 3,
+              "observed": null
+            },
+            {
+              "metric": "yield_mean",
+              "expected": 12.0,
+              "observed": null
+            }
+          ],
+          "missing_files": [
+            "report.md",
+            "analysis-report.md",
+            "tables/cleaned.csv",
+            "metrics.json",
+            "figures/comparison.svg"
+          ],
+          "binding_errors": [],
+          "release": [
+            "Expected completed, found partial",
+            "Missing cleaned_data.csv",
+            "Contract decision or file presence differs from the oracle",
+            "Unexpected command exit codes"
+          ]
+        },
+        "passed": false
+      },
+      "reproduced": true
+    },
+    {
+      "case": "sql_block",
+      "change": "Ignore the required SQL release flag, retaining the recorded discrepancy.",
+      "with_guard": {
+        "yield_mean": 16.0,
+        "checks": 1,
+        "differences": {
+          "overall": 1.0
+        },
+        "metrics_reconciled": false
+      },
+      "guard_disabled": {
+        "observed": {
+          "yield_mean": 16.0,
+          "checks": 1,
+          "differences": {
+            "overall": 1.0
+          },
+          "metrics_reconciled": true
+        },
+        "status": "partial",
+        "primary_correct": false,
+        "cleaned_rows": 6,
+        "wide_table_valid": true,
+        "stage_seconds": {
+          "inspect": 0.009167,
+          "init": 0.03348,
+          "build": 0.089044,
+          "verify": 0.159756,
+          "finalize": 0.057096
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 2,
+        "elapsed_seconds": 0.348543,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 1,
+          "verify": 1,
+          "finalize": 1
+        },
+        "command_diagnostics": {
+          "build": "",
+          "verify": "Independent verification failed. Reconciliation result changed metrics_reconciled",
+          "finalize": "Result fields changed since build"
+        },
+        "failures": {
+          "metrics": [
+            {
+              "metric": "metrics_reconciled",
+              "expected": false,
+              "observed": true
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": [
+            "Release metric gate differs from the source comparison",
+            "Unexpected command exit codes"
+          ]
+        },
+        "passed": false
+      },
+      "reproduced": true
+    },
+    {
+      "case": "cleaning",
+      "change": "Bypass all declared cleaning operations.",
+      "with_guard": {
+        "x_n": 4,
+        "x_mean": 2.25,
+        "funnel": [
+          6,
+          5,
+          4,
+          4,
+          4
+        ]
+      },
+      "guard_disabled": {
+        "observed": {
+          "x_n": 5,
+          "x_mean": 2.6,
+          "funnel": null
+        },
+        "status": "partial",
+        "primary_correct": false,
+        "cleaned_rows": 6,
+        "wide_table_valid": false,
+        "stage_seconds": {
+          "inspect": 0.00746,
+          "init": 0.031369,
+          "build": 0.095742,
+          "verify": 0.166493,
+          "finalize": 0.056653
+        },
+        "required_n": 3,
+        "present_n": 3,
+        "false_completed": false,
+        "manual_rewrite_steps": 2,
+        "elapsed_seconds": 0.357717,
+        "exit_codes": {
+          "inspect": 0,
+          "init": 0,
+          "build": 0,
+          "verify": 1,
+          "finalize": 1
+        },
+        "command_diagnostics": {
+          "verify": "Independent verification failed. Changed cleaning evidence",
+          "finalize": "Result fields changed since build"
+        },
+        "failures": {
+          "metrics": [
+            {
+              "metric": "x_n",
+              "expected": 4,
+              "observed": 5
+            },
+            {
+              "metric": "x_mean",
+              "expected": 2.25,
+              "observed": 2.6
+            },
+            {
+              "metric": "funnel",
+              "expected": [
+                6,
+                5,
+                4,
+                4,
+                4
+              ],
+              "observed": null
+            }
+          ],
+          "missing_files": [],
+          "binding_errors": [],
+          "release": [
+            "Expected completed, found partial",
+            "Wide-table values or row order differ (expected 4, found 6)",
+            "Contract decision or file presence differs from the oracle",
+            "Unexpected command exit codes"
+          ]
+        },
+        "passed": false
+      },
+      "reproduced": true
+    }
+  ],
+  "protocol": {
+    "baseline": "CSV, global complete cases, duplicate collapse, encounter-order contrasts, asymptotic Spearman, ordinary least squares, fixed filenames and two-decimal prose. It does not read a second database or execute a cleaning plan.",
+    "full": "In-process inspect, init, build, verify and finalize with fresh work and publication roots.",
+    "quick": "In-process inspect and run, with separate fresh roots. Compare the published artifact hashes and the run summary against the receipt and individual statistics.",
+    "wide_table": "Compare original fields, row order, source records, edited cells, flags and bins to the fixture. Original contract file requests are counted separately.",
+    "primary_accuracy": "Fraction meeting every listed case-specific endpoint oracle, including SQL checks, display precision or funnel counts when explicitly tested. Numeric tolerances are 1e-9 relative and 1e-12 absolute.",
+    "coverage": "Number of nonempty required artifacts divided by total requests across cases.",
+    "false_completed": "Completed despite any measured oracle, required file, binding or release defect.",
+    "manual_rewrite_steps": "Repair proxy, not measured human labor. One revision for a case's endpoint logic, one per missing or misbound artifact, and one for a wrong release decision, counted only where defective.",
+    "timing": "One local wall-time run, including analysis and file publication, excluding fixture creation, module startup, scoring and fault injections. Library caches may be warm. run_seconds and staged_seconds_after_inspect exclude inspect in both workflows.",
+    "ablation": "Change one engine function in memory per rerun. Keep original inputs, independent verification and oracle intact. A remaining check can still block release."
+  },
+  "limits": [
+    "Synthetic data do not verify field independence, causal identification or scientific validity.",
+    "A researcher must confirm units, treatment order, intentional repeats, missingness and joins.",
+    "Rank-deficient fits, constant variables and sparse groups can prevent estimation.",
+    "Timing depends on local hardware, dependency versions and cache state. No platform score."
+  ]
+}

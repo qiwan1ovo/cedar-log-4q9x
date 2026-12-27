@@ -1,0 +1,417 @@
+{
+  "title": "Canopy Ink panel instructions",
+  "type": "object",
+  "properties": {
+    "ink": {"$ref": "#/$defs/ink"},
+    "sheets": {"$ref": "#/$defs/panels"},
+    "caption": {"type": "string"},
+    "primary_sheet": {"$ref": "#/$defs/drawing"},
+    "library": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {"$ref": "#/$defs/drawing"},
+          {"$ref": "#/$defs/asset"}
+        ]
+      }
+    },
+    "supplies": {
+      "$ref": "#/$defs/links",
+      "default": {}
+    },
+    "lexicon": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "answers": {
+      "type": "object",
+      "default": {}
+    },
+    "labels": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "generated_svg": {
+      "$ref": "#/$defs/links",
+      "default": {}
+    },
+    "generated_image": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^.+\\.([pP][nN][gG]|[jJ][pP][eE]?[gG])$"
+      },
+      "default": {}
+    },
+    "required_counts": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 0
+          },
+          {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    "style": {"$ref": "#/$defs/ink"},
+    "sheet_targets": {
+      "anyOf": [
+        {"$ref": "#/$defs/panels"},
+        {
+          "type": "object",
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {"$ref": "#/$defs/drawing"}
+        }
+      ]
+    },
+    "inherit": {"type": "boolean"},
+    "contact_sheet": {"type": ["boolean", "string"], "pattern": "^.+\\.[pP][nN][gG]$"},
+    "preview_grid": {"type": ["boolean", "string"], "pattern": "^.+\\.[pP][nN][gG]$"},
+    "palette": {"$ref": "#/$defs/palette"},
+    "color_map": {"$ref": "#/$defs/colors"},
+    "color_remapping": {"$ref": "#/$defs/colors"},
+    "semantic_colors": {"$ref": "#/$defs/colors"},
+    "identity_colors": {"$ref": "#/$defs/identityColors"},
+    "role_colors": {"$ref": "#/$defs/identityColors"},
+    "class_colors": {"$ref": "#/$defs/identityColors"},
+    "connector_color": {"$ref": "#/$defs/color"},
+    "connector_width": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 128
+    },
+    "font_sizes": {"$ref": "#/$defs/fontSizes"},
+    "auto_stroke": {"type": "boolean"},
+    "snapshots": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {"$ref": "#/$defs/asset"}
+    },
+    "font_family": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^{};<>\\\\\\r\\n]+$"
+    },
+    "font_size": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1024
+    },
+    "stroke_width": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 128
+    },
+    "text_color": {"$ref": "#/$defs/color"},
+    "background": {"$ref": "#/$defs/color"},
+    "corner_radius": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4096
+    },
+    "rx": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4096
+    },
+    "ry": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4096
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "drawing": {
+      "type": "string",
+      "pattern": "^.+\\.[sS][vV][gG]$"
+    },
+    "links": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {"$ref": "#/$defs/drawing"}
+    },
+    "panel": {
+      "anyOf": [
+        {"$ref": "#/$defs/drawing"},
+        {
+          "type": "object",
+          "properties": {
+            "source": {"$ref": "#/$defs/drawing"},
+            "file": {"$ref": "#/$defs/drawing"},
+            "feed": {"$ref": "#/$defs/drawing"},
+            "data": {"$ref": "#/$defs/drawing"},
+            "path": {"$ref": "#/$defs/drawing"},
+            "svg": {"$ref": "#/$defs/drawing"},
+            "name": {"$ref": "#/$defs/drawing"},
+            "output": {"$ref": "#/$defs/drawing"}
+          },
+          "anyOf": [
+            {"required": ["source"]},
+            {"required": ["file"]},
+            {"required": ["feed"]},
+            {"required": ["data"]},
+            {"required": ["path"]},
+            {"required": ["svg"]},
+            {"required": ["name"]}
+          ]
+        }
+      ]
+    },
+    "panels": {
+      "anyOf": [
+        {"$ref": "#/$defs/panel"},
+        {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/panel"}
+        }
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "file": {"$ref": "#/$defs/drawing"},
+        "source": {"$ref": "#/$defs/drawing"},
+        "path": {"$ref": "#/$defs/drawing"},
+        "svg": {"$ref": "#/$defs/drawing"},
+        "src": {"$ref": "#/$defs/drawing"},
+        "asset": {"$ref": "#/$defs/drawing"},
+        "feed": {"$ref": "#/$defs/drawing"},
+        "data": {"$ref": "#/$defs/drawing"},
+        "inline_svg": {
+          "type": "string",
+          "minLength": 1
+        },
+        "viewBox": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "array",
+              "items": {"type": "number"},
+              "minItems": 4,
+              "maxItems": 4
+            }
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        }
+      },
+      "anyOf": [
+        {"required": ["file"]},
+        {"required": ["source"]},
+        {"required": ["path"]},
+        {"required": ["svg"]},
+        {"required": ["src"]},
+        {"required": ["asset"]},
+        {"required": ["feed"]},
+        {"required": ["data"]},
+        {
+          "required": [
+            "inline_svg",
+            "sha256"
+          ]
+        }
+      ]
+    },
+    "colors": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {"$ref": "#/$defs/color"}
+    },
+    "palette": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {"$ref": "#/$defs/color"},
+          "minItems": 1
+        },
+        {"$ref": "#/$defs/colors"}
+      ]
+    },
+    "identityColors": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {"$ref": "#/$defs/color"},
+          {
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "fill": {"$ref": "#/$defs/color"},
+              "stroke": {"$ref": "#/$defs/color"}
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "fontSizes": {
+      "type": "object",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 1024
+      }
+    },
+    "ink": {
+      "type": "object",
+      "properties": {
+        "fill": {"$ref": "#/$defs/color"},
+        "stroke": {"$ref": "#/$defs/color"},
+        "text": {"$ref": "#/$defs/color"},
+        "family": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^{};<>\\\\\\r\\n]+$"
+        },
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "stroke_width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 128
+        },
+        "background": {"$ref": "#/$defs/color"},
+        "radius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "rx": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "ry": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4096
+        },
+        "title_size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "label_size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "note_size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1024
+        },
+        "palette": {"$ref": "#/$defs/palette"},
+        "color_map": {"$ref": "#/$defs/colors"},
+        "color_remapping": {"$ref": "#/$defs/colors"},
+        "semantic_colors": {"$ref": "#/$defs/colors"},
+        "identity_colors": {"$ref": "#/$defs/identityColors"},
+        "role_colors": {"$ref": "#/$defs/identityColors"},
+        "class_colors": {"$ref": "#/$defs/identityColors"},
+        "connector_color": {"$ref": "#/$defs/color"},
+        "connector_width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 128
+        },
+        "font_sizes": {"$ref": "#/$defs/fontSizes"},
+        "auto_stroke": {"type": "boolean"}
+      }
+    }
+  },
+  "examples": [
+    {
+      "ink": {
+        "fill": "#56a56c",
+        "stroke": "#263b32",
+        "text": "#19231d",
+        "family": "Arial",
+        "size": 14
+      },
+      "sheets": [
+        "rice.svg"
+      ],
+      "library": {},
+      "lexicon": {},
+      "supplies": {},
+      "answers": {}
+    },
+    {
+      "sheets": [
+        {
+          "source": "rice.svg",
+          "output": "figures/rice.svg"
+        }
+      ],
+      "palette": [
+        "#0072B2",
+        "#D55E00"
+      ],
+      "identity_colors": {
+        "flag_leaf": "#0072B2"
+      },
+      "connector_width": 2,
+      "library": {
+        "leaf": {
+          "source": "art/leaf.svg"
+        }
+      }
+    }
+  ]
+}
